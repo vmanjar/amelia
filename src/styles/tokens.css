@@ -1,0 +1,38 @@
+:root {
+  /* Paleta inspirada en la amapola azul */
+  --bg-night: #0b1222;
+  --bg-deep: #121e36;
+  --surface-card: rgba(18, 29, 52, 0.78);
+  --surface-pill: rgba(255, 255, 255, 0.045);
+  --surface-pill-hover: rgba(114, 184, 255, 0.12);
+  --surface-pill-active: rgba(94, 174, 255, 0.2);
+
+  --ink-primary: #f4f7ff;
+  --ink-secondary: #c4d1ea;
+  --ink-muted: #93a5c6;
+
+  --blue-glow: #69b8ff;
+  --lavender-glow: #c7a6ff;
+  --gold-stamen: #f5bf4f;
+  --leaf-soft: #7cae5f;
+
+  --border-subtle: rgba(169, 204, 255, 0.16);
+  --border-active: rgba(245, 191, 79, 0.58);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --radius-card: 1.75rem;
+  --radius-arch: 999px 999px 1.25rem 1.25rem;
+  --radius-pill: 0.95rem;
+
+  /* Tamaño mínimo táctil accesible (WCAG 2.5.8 / 2.5.5) */
+  --target-size: 2.5rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 3rem;
+  }
+}

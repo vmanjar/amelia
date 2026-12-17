@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>La princesa Amelia y la gran flor azul · Experiencia Sonora</title>
+    <meta
+      name="description"
+      content="Ambientes sonoros interactivos para acompañar la lectura de la trilogía La princesa Amelia y la gran flor azul."
+    />
+    <meta name="theme-color" content="#0d1526" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph para vista previa al compartir o escanear -->
+    <meta
+      property="og:title"
+      content="La princesa Amelia y la gran flor azul"
+    />
+    <meta
+      property="og:description"
+      content="Ambientes sonoros que acompañan cada doble página de la historia."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vmanjar.github.io/amelia/" />
+    <meta
+      property="og:image"
+      content="https://vmanjar.github.io/amelia/images/amapola-azul.jpg"
+    />
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="sky-ambient" aria-hidden="true">
+      <span class="sparkle sparkle--1"></span>
+      <span class="sparkle sparkle--2"></span>
+      <span class="sparkle sparkle--3"></span>
+      <span class="sparkle sparkle--4"></span>
+      <span class="sparkle sparkle--5"></span>
+    </div>
+
+    <main class="stage">
+      <article class="storybook-card">
+        <div class="artwork-column">
+          <div class="artwork-frame">
+            <img
+              class="artwork-img"
+              src="images/amapola-azul.jpg"
+              srcset="images/amapola-azul.jpg 720w, images/amapola-azul-2x.jpg 1080w"
+              sizes="(max-width: 680px) 78vw, 320px"
+              alt="Ilustración de la gran flor azul luminosa con centro dorado y destellos suaves"
+              width="720"
+              height="1280"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="content-column">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Experiencia sonora interactiva
+          </p>
+
+          <h1 class="book-title">
+            La princesa Amelia <span class="title-accent">y la gran flor azul</span>
+          </h1>
+
+          <p class="lead">
+            Un paisaje sonoro pensado para acompañar la lectura en voz alta,
+            transformando el ambiente en cada doble página de la historia.
+          </p>
+
+          <section
+            class="books-preview"
+            aria-labelledby="books-preview-heading"
+          >
+            <h2 id="books-preview-heading" class="visually-hidden">
+              Libros de la colección
+            </h2>
+
+            <div class="book-pills" role="group" aria-label="Seleccionar libro">
+              <button
+                type="button"
+                class="book-pill"
+                data-book="1"
+                aria-pressed="false"
+              >
+                <span class="book-pill__name">Libro 1</span>
+                <span class="book-pill__meta">3 ambientes</span>
+              </button>
+              <button
+                type="button"
+                class="book-pill"
+                data-book="2"
+                aria-pressed="false"
+              >
+                <span class="book-pill__name">Libro 2</span>
+                <span class="book-pill__meta">3 ambientes</span>
+              </button>
+              <button
+                type="button"
+                class="book-pill"
+                data-book="3"
+                aria-pressed="false"
+              >
+                <span class="book-pill__name">Libro 3</span>
+                <span class="book-pill__meta">3 ambientes</span>
+              </button>
+            </div>
+
+            <div class="status-panel" role="status" aria-live="polite">
+              <div class="status-badge">
+                <svg
+                  class="status-icon"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+                <span id="status-headline">Ambientes sonoros en preparación</span>
+              </div>
+              <p id="status-detail" class="status-detail">
+                Muy pronto podrás iniciar la lectura aquí mismo y recorrer los 9
+                ambientes sonoros de la trilogía, página a página.
+              </p>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Guarda este enlace o vuelve a escanear el código de tu libro.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

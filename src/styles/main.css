@@ -1,0 +1,413 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-night);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(105, 184, 255, 0.18),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(199, 166, 255, 0.13),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 50% 92%,
+      rgba(124, 174, 95, 0.1),
+      transparent 46%
+    ),
+    linear-gradient(170deg, var(--bg-night) 0%, var(--bg-deep) 100%);
+  overflow-wrap: break-word;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Utilidad accesible para texto solo para lectores de pantalla */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Destellos suaves de fondo */
+.sky-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--lavender-glow) 65%, transparent 100%);
+  opacity: 0.45;
+  animation: twinkle 6.5s ease-in-out infinite;
+}
+
+.sparkle--1 {
+  inset-block-start: 14%;
+  inset-inline-start: 18%;
+  animation-delay: 0s;
+}
+
+.sparkle--2 {
+  inset-block-start: 22%;
+  inset-inline-end: 16%;
+  inline-size: 6px;
+  block-size: 6px;
+  animation-delay: 1.6s;
+}
+
+.sparkle--3 {
+  inset-block-start: 62%;
+  inset-inline-start: 10%;
+  animation-delay: 3.1s;
+}
+
+.sparkle--4 {
+  inset-block-end: 20%;
+  inset-inline-end: 12%;
+  inline-size: 4px;
+  block-size: 4px;
+  animation-delay: 4.4s;
+}
+
+.sparkle--5 {
+  inset-block-start: 38%;
+  inset-inline-start: 52%;
+  inline-size: 4px;
+  block-size: 4px;
+  animation-delay: 2.3s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+/* Contenedor principal con respeto por áreas seguras */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding-block-start: max(1.5rem, env(safe-area-inset-top, 0px));
+  padding-block-end: 1.25rem;
+  padding-inline-start: max(1rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+  container: stage / inline-size;
+}
+
+.storybook-card {
+  inline-size: min(100%, 56rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  padding: clamp(1.35rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 24px 70px rgba(3, 7, 18, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+@container stage (inline-size > 46rem) {
+  .storybook-card {
+    grid-template-columns: minmax(15rem, 19rem) 1fr;
+    gap: 2.75rem;
+  }
+}
+
+/* Marco ilustrado en arco para la gran flor azul */
+.artwork-column {
+  display: grid;
+  place-items: center;
+}
+
+.artwork-frame {
+  position: relative;
+  inline-size: min(100%, 17.5rem);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  border: 1px solid rgba(245, 191, 79, 0.35);
+  box-shadow:
+    0 0 0 6px rgba(105, 184, 255, 0.07),
+    0 18px 42px rgba(4, 10, 26, 0.65),
+    0 0 46px rgba(105, 184, 255, 0.18);
+  background: #6f7582;
+}
+
+.artwork-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      transparent 56%,
+      rgba(11, 18, 34, 0.45) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(11, 18, 34, 0.48) 0%,
+      transparent 28%
+    );
+  pointer-events: none;
+}
+
+.artwork-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Contenido editorial */
+.content-column {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  text-align: center;
+}
+
+@container stage (inline-size > 46rem) {
+  .content-column {
+    text-align: start;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gold-stamen);
+}
+
+@container stage (inline-size > 46rem) {
+  .eyebrow {
+    justify-content: flex-start;
+  }
+}
+
+.eyebrow-dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background: var(--gold-stamen);
+  box-shadow: 0 0 10px var(--gold-stamen);
+}
+
+.book-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.35rem + 3vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.title-accent {
+  display: block;
+  font-style: italic;
+  color: var(--blue-glow);
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Selector de los 3 libros */
+.books-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block-start: 0.35rem;
+}
+
+.book-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 24rem) {
+  .book-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-pill {
+  appearance: none;
+  min-block-size: var(--target-size);
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-pill);
+  color: var(--ink-primary);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.book-pill:hover {
+  background: var(--surface-pill-hover);
+  border-color: rgba(105, 184, 255, 0.42);
+}
+
+.book-pill[aria-pressed='true'] {
+  background: var(--surface-pill-active);
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 1px rgba(245, 191, 79, 0.25);
+}
+
+.book-pill:focus-visible {
+  outline: 2px solid var(--gold-stamen);
+  outline-offset: 3px;
+}
+
+.book-pill__name {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.book-pill__meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.book-pill[aria-pressed='true'] .book-pill__meta {
+  color: var(--ink-secondary);
+}
+
+/* Tarjeta de estado */
+.status-panel {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 18, 34, 0.62);
+  border: 1px solid rgba(105, 184, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+@container stage (inline-size > 46rem) {
+  .status-badge {
+    justify-content: flex-start;
+  }
+}
+
+.status-icon {
+  flex-shrink: 0;
+  color: var(--gold-stamen);
+}
+
+.status-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Pie de página */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-block-start: 0.5rem;
+  padding-block-end: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px));
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.site-footer p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .book-pill {
+    transition: none;
+  }
+}
